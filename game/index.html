@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>When the Mountain Calls — The ASCII Roguelike</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1118;color:#d8e2ea;font-family:ui-monospace,Menlo,Consolas,monospace}
+header{display:flex;justify-content:space-between;align-items:center;padding:7px 18px;background:#101c28;border-bottom:3px solid #e8a33d}
+header h1{font-size:21px;margin:0;letter-spacing:1px}header h1 span{color:#e8a33d}
+header .sub{color:#9fb4c4;font-size:13px}
+main{display:flex;gap:14px;padding:10px 18px;align-items:flex-start}
+#mapwrap{background:#0e1620;border:2px solid #2b4256;border-radius:10px;padding:12px 16px}
+#map{font-size:22px;line-height:1.12;letter-spacing:3px;margin:0;font-weight:700}
+.rock{color:#5b7a94}.floor{color:#33475c}.you{color:#ffd75e;background:#5a3d00;border-radius:3px}
+.gate{color:#7ee08a}.scree{color:#c9a15a}.ice{color:#8fd8f2}.dark{color:#8a6fd6}.chasm{color:#f28a8a}
+.item{color:#ffe9a3}.gear{color:#7ee08a}.beast{color:#ff7a6b}.quest{color:#ffd75e}
+#legend{font-size:13px;color:#9fb4c4;margin-top:8px;line-height:1.7}
+#side{flex:1;min-width:360px}
+#panel{background:#101c28;border:2px solid #2b4256;border-radius:10px;padding:9px 14px;font-size:13px;line-height:1.34}
+#panel h2{margin:2px 0;font-size:19px;color:#ffd75e}.seed{color:#9fb4c4}.blurb{color:#b9cbd9;font-style:italic}
+.pass{font-size:17px;margin:6px 0}.pass span{padding:1px 7px;border:1px solid #2b4256;border-radius:50%;color:#5b7a94}
+.pass .seen{color:#d8e2ea}.pass .here{background:#e8a33d;color:#14100a;font-weight:800}
+.hearts{color:#ff7a6b;letter-spacing:1px}.quest{background:#16263a;border-left:4px solid #e8a33d;padding:8px 10px;margin:8px 0}
+.enc{background:#3a1a16;border:2px solid #ff7a6b;border-radius:8px;padding:8px 10px;margin:8px 0}
+.enc.calm{background:#12261a;border-color:#2e5b3e}.intent{color:#ffd75e}
+.gear div{margin:2px 0}.gear .have{color:#7ee08a}.gear .lack{color:#71879a}.gear small{color:#9fb4c4}
+.warn{color:#ff9a8a;font-weight:800}.good{color:#7ee08a;font-weight:800}
+#log{background:#0e1620;border:1px solid #2b4256;border-radius:8px;padding:6px 12px;margin-top:8px;font-size:13px;color:#b9cbd9;min-height:64px}
+footer{padding:5px 18px 8px;color:#9fb4c4;font-size:12.5px;line-height:1.5}
+input,button{background:#16263a;color:#d8e2ea;border:1px solid #2b4256;border-radius:6px;padding:5px 9px;font:inherit}
+#end{position:fixed;inset:0;background:rgba(5,9,14,.72);display:flex;align-items:center;justify-content:center}
+#end[hidden]{display:none}.endcard{background:#101c28;border:3px solid #e8a33d;border-radius:14px;padding:26px 34px;max-width:640px;font-size:17px;line-height:1.55}
+.endcard h1{color:#ffd75e;margin:0 0 10px;font-size:30px}
+</style></head><body>
+<header><div><h1>WHEN THE <span>MOUNTAIN</span> CALLS</h1><div class="sub">The ASCII Roguelike — nine regions, one quest, gear gates the danger, and the way back is changed.</div></div>
+<div><input id="seedin" placeholder="seed (blank = random)" size="18"> <button id="newseed">New run</button></div></header>
+<main>
+<div id="mapwrap"><pre id="map"></pre>
+<div id="legend"><b>@</b> you · <b>#</b> rock · <b>&lt; &gt;</b> gates west/east · <b>^</b> scree · <b>~</b> ice · <b>%</b> dark · <b>=</b> chasm · <b>)</b> gale · <b>*</b> stones · <b>+</b> tonic · gear <b>c</b>rampons <b>l</b>antern <b>r</b>ope <b>w</b>indcloak <b>p</b>ick · beasts <b>R</b>am <b>W</b>olf <b>g</b> wraith <b>S</b>entry<br><b>Credits:</b> original ASCII art &amp; code by syarifuddin14okt-svg — no external assets.</div></div>
+<div id="side"><div id="panel"></div><div id="log"></div></div>
+</main>
+<footer><b>Keys:</b> arrows / WASD / vi move (bump a beast to strike) · <b>B</b> brace (blunt + counter) · <b>T</b> throw stone · <b>Shift+H</b> tonic · <b>.</b> wait · death ends the run; finish the quest, then cross the changed pass back west.<br>
+Credits: original ASCII art &amp; code by syarifuddin14okt-svg — no external assets, no libraries. Built for the make.fun ASCII roguelike bounty.</footer>
+<div id="end" hidden></div>
+<script type="module" src="./src/main.js"></script>
+</body></html>
